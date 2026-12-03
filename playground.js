@@ -86,3 +86,26 @@ show("E2", record);
 const key = "type";
 show("E3", record[key]);
 show("E4", "tags" in record);
+
+const student = {
+  name: "Ayesha",
+  marks: [],
+  addMark(mark) {
+    this.marks.push(mark);
+    return this;
+  },
+  average() {
+    let sum = 0;
+    for (const m of this.marks) sum += m;
+    return sum / this.marks.length;
+  },
+};
+
+student.addMark(80).addMark(90);
+show("F1", student.average());
+
+const broken = {
+  label: "arrow",
+  read: () => this.label,
+};
+show("F2", broken.read());
