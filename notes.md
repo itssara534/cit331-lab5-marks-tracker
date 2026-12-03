@@ -15,3 +15,19 @@ Console showed:
 Uncaught ReferenceError: Cannot access 'isPass' before initialization
 
 A function declaration is hoisted fully (can be called before it's written), but a const arrow function is only hoisted as an uninitialized binding, so calling it before its line throws.
+## Objects and JSON (Task 2)
+
+1. G2 and G3 look similar. Why did only G3 change the original object?
+   Spread (`{ ...record }`) creates a new object, so changing `copy` left `record` untouched. `same = record` just copies the reference, so `same` and `record` point to the same object — changing one changes both.
+
+2. Why is F2 undefined, and how would you fix it?
+   Arrow functions don't have their own `this`; `read` as an arrow picks up `this` from the surrounding scope, not `broken`. Fix: write `read()` as a shorthand method instead of an arrow.
+
+3. When is ?? better than || ?
+   When 0, "" or false are valid values you want to keep. `||` replaces any falsy value; `??` only replaces `null`/`undefined`.
+
+4. Which error name did JSON.parse produce for single-quoted text?
+   SyntaxError.
+
+5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
+   `JSON.stringify` turns an object/array into a text string to save; `JSON.parse` turns that text back into an object/array when reading it back.
