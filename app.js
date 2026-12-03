@@ -87,3 +87,14 @@ function render() {
   emptyMessage.hidden = list.length > 0;
   renderStats(list);
 }
+courseSelect.addEventListener("change", () => {
+  view.course = courseSelect.value;
+  render();
+});
+
+sortSelect.addEventListener("change", () => {
+  view.sort = sortSelect.value;
+  render();
+});
+
+render();
