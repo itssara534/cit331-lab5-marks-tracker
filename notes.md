@@ -55,3 +55,6 @@ A function declaration is hoisted fully (can be called before it's written), but
 ## Sorting
 
 Without copying the array first, sort() rearranges the real `records` array in place — changing the view (choosing a sort order) silently changed the underlying data. Always sort a copy (`[...records]`) so the original stays untouched.
+## Validation
+
+Without the `^` and `$` anchors, the regex only needs to find a matching substring anywhere in the text, so "123CIT331" is accepted because "CIT331" appears inside it. Anchors force the whole string to match the pattern exactly.
