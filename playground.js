@@ -1,3 +1,5 @@
+
+
 const out = document.querySelector("#out");
 
 function show(label, value) {
