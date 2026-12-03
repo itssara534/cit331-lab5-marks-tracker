@@ -1,4 +1,5 @@
-
+console.log(percent(1, 2));
+console.log(isPass(60));
 
 const out = document.querySelector("#out");
 
