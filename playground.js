@@ -109,3 +109,12 @@ const broken = {
   read: () => this.label,
 };
 show("F2", broken.read());
+const { course, obtained: got, remark = "none" } = record;
+show("G1", `${course} ${got} ${remark}`);
+
+const copy = { ...record, obtained: 10 };
+show("G2", record.obtained + " vs " + copy.obtained);
+
+const same = record;
+same.obtained = 1;
+show("G3", record.obtained);
