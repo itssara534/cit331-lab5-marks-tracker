@@ -70,3 +70,25 @@ for (const [courseCode, list] of Object.entries(groups)) {
 
 const courses = [...new Set(sampleData.map(r => r.course))];
 show("Q4 unique courses", courses);
+const labTotal = sampleData
+  .filter(r => r.type === "Lab")
+  .reduce((sum, r) => sum + r.obtained, 0);
+show("R1 lab marks", labTotal);
+
+const topMidterms = sampleData
+  .filter(r => r.type === "Midterm" && pct(r) >= 60)
+  .sort((a, b) => pct(b) - pct(a))
+  .map(r => `${r.course} ${r.type} ${pct(r)}%`);
+show("R2 midterms 60%+", topMidterms);
+
+const quizzes = sampleData.filter(r => r.type === "Quiz");
+const quizAverage = Math.round(
+  quizzes.reduce((sum, r) => sum + pct(r), 0) / quizzes.length
+);
+show("R3 quiz average", quizAverage);
+
+const worst = sampleData.reduce(
+  (low, r) => (pct(r) < pct(low) ? r : low),
+  sampleData[0]
+);
+show("R4 lowest id", worst.id);
