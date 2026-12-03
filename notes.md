@@ -1,3 +1,22 @@
+<<<<<<< Updated upstream
+## Predictions (Task 1)
+
+| Line | My prediction | Actual |
+|------|---------------|--------|
+| C1 | ... | 101 |
+| C2 | ... | 102 |
+| C3 | ... | 1 |
+| C4 | ... | true |
+| C5 | ... | false |
+| Order of D1 to D5 | ... | D1, D2, D3, D5, D4 |
+## Hoisting
+
+Console showed:
+50
+Uncaught ReferenceError: Cannot access 'isPass' before initialization
+
+A function declaration is hoisted fully (can be called before it's written), but a const arrow function is only hoisted as an uninitialized binding, so calling it before its line throws.
+=======
 ## Predictions (Task 1)
 
 | Line | My prediction | Actual |
@@ -31,3 +50,8 @@ A function declaration is hoisted fully (can be called before it's written), but
 
 5. localStorage can only keep text. How do JSON.stringify and JSON.parse solve this?
    `JSON.stringify` turns an object/array into a text string to save; `JSON.parse` turns that text back into an object/array when reading it back.
+>>>>>>> Stashed changes
+
+## Sorting
+
+Without copying the array first, sort() rearranges the real `records` array in place — changing the view (choosing a sort order) silently changed the underlying data. Always sort a copy (`[...records]`) so the original stays untouched.
