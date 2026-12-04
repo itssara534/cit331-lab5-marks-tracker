@@ -58,3 +58,13 @@ Without copying the array first, sort() rearranges the real `records` array in p
 ## Validation
 
 Without the `^` and `$` anchors, the regex only needs to find a matching substring anywhere in the text, so "123CIT331" is accepted because "CIT331" appears inside it. Anchors force the whole string to match the pattern exactly.
+## Storage and security
+
+1. Why did the hostile record not appear?
+   `loadRecords()` filters every stored item through `isValidRecord`, which runs the same `validateRecord` rules as the form — the malicious record failed validation and was dropped.
+
+2. Which two defences protected you: validating on load, and textContent?
+   Validating on load rejected the bad record before it ever reached the page; `textContent` (instead of `innerHTML`) means even if bad text got through, it would render as plain text, never execute as HTML/script.
+
+3. Why is validating on the client alone never enough?
+   Client-side JavaScript can be bypassed or edited by the user directly (DevTools, editing localStorage, calling functions in the Console), so a real backend must validate again before trusting or storing any data.
