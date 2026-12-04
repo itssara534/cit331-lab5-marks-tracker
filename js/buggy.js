@@ -36,6 +36,17 @@ function cheapNames(items) {
 function withMarks(record, marks) {
   return { ...record, obtained: marks };
 }
+function parseOrEmpty(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    return [];
+  }
+}
+
+function isCourseCode(text) {
+  return /^[A-Z]{3,4}\d{3}$/.test(text);
+}
 const tests = [
   { name: "double(4)", run: () => double(4), expect: 8 },
   {
