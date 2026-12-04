@@ -20,24 +20,22 @@ function removeId(list, id) {
   return list.filter(item => item.id = id);
 }
 
+function average(numbers) {
+  if (numbers.length === 0) return 0;
+  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+}
+
+function removeId(list, id) {
+  return list.filter(item => item.id !== id);
+}
+
 function cheapNames(items) {
-  return items.filter(i => i.price < 100).forEach(i => i.name);
+  return items.filter(i => i.price < 100).map(i => i.name);
 }
 
 function withMarks(record, marks) {
-  const copy = record;
-  copy.obtained = marks;
-  return copy;
+  return { ...record, obtained: marks };
 }
-
-function parseOrEmpty(text) {
-  return JSON.parse(text);
-}
-
-function isCourseCode(code) {
-  return /[A-Z]{3}\d{3}/.test(code);
-}
-
 const tests = [
   { name: "double(4)", run: () => double(4), expect: 8 },
   {
