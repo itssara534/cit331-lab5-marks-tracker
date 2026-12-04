@@ -68,3 +68,11 @@ Without the `^` and `$` anchors, the regex only needs to find a matching substri
 
 3. Why is validating on the client alone never enough?
    Client-side JavaScript can be bypassed or edited by the user directly (DevTools, editing localStorage, calling functions in the Console), so a real backend must validate again before trusting or storing any data.
+   ## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|----------------------|-------|-----|
+| 1 | double(4) returned undefined | Arrow function with braces but no return statement | Removed braces: `(n) => n * 2` |
+| 2 | sortNumbers gave [1,10,100,9] | sort() with no compare function sorts as text | Added `(a, b) => a - b` |
+| 3 | isPass(50) returned false | `>` excludes exactly 50 | Changed to `>=` |
+| 4 | total([1,2,3]) returned NaN | Loop read one index past the end | Changed `<=` to `<` |
