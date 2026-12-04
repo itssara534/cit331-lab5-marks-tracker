@@ -80,3 +80,5 @@ Without the `^` and `$` anchors, the regex only needs to find a matching substri
 | 6 | removeId kept every item and changed their ids | `=` assigns instead of comparing | Changed to `!==` |
 | 7 | cheapNames returned undefined | forEach() returns undefined, not a new array | Changed to `.map()` |
 | 8 | withMarks changed the original record too | `const copy = record` copies the reference, not the object | Used spread: `{ ...record, obtained: marks }` |
+| 9 | parseOrEmpty crashed on invalid text | JSON.parse throws on bad input | Wrapped in try/catch, return `[]` on error |
+| 10 | isCourseCode("CIT3315") wrongly returned true | Regex missing `^` and `$` anchors | Added anchors: `/^[A-Z]{3}\d{3}$/` |
