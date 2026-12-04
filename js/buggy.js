@@ -1,23 +1,19 @@
-const double = (n) => { n * 2 };
+const double = (n) => n * 2;
 
 function sortNumbers(numbers) {
-  return [...numbers].sort();
+  return [...numbers].sort((a, b) => a - b);
 }
 
 function isPass(percentage) {
-  return percentage > 50;
+  return percentage >= 50;
 }
 
 function total(numbers) {
   let sum = 0;
-  for (let i = 0; i <= numbers.length; i++) {
+  for (let i = 0; i < numbers.length; i++) {
     sum += numbers[i];
   }
   return sum;
-}
-
-function average(numbers) {
-  return numbers.reduce((sum, n) => sum + n) / numbers.length;
 }
 
 function removeId(list, id) {
