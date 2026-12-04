@@ -138,7 +138,8 @@ form.addEventListener("submit", (event) => {
     total: Number(data.total),
     date: data.date,
   });
-
+  saveRecords(records);
+  form.reset();
   form.reset();
   formMessage.textContent = "Record added.";
   render();
