@@ -3,7 +3,7 @@ const emptyMessage = document.querySelector("#empty-message");
 const courseSelect = document.querySelector("#filter-course");
 const sortSelect = document.querySelector("#sort-by");
 
-let records = [...sampleData];
+let records = loadRecords() ?? [...sampleData];
 const view = { course: "all", sort: "newest" };
 const sorters = {
   newest:  (a, b) => b.date.localeCompare(a.date),
