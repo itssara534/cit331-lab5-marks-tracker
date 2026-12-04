@@ -76,3 +76,7 @@ Without the `^` and `$` anchors, the regex only needs to find a matching substri
 | 2 | sortNumbers gave [1,10,100,9] | sort() with no compare function sorts as text | Added `(a, b) => a - b` |
 | 3 | isPass(50) returned false | `>` excludes exactly 50 | Changed to `>=` |
 | 4 | total([1,2,3]) returned NaN | Loop read one index past the end | Changed `<=` to `<` |
+| 5 | average([]) threw an error | reduce() with no initial value fails on an empty array | Added empty check + starting value `0` |
+| 6 | removeId kept every item and changed their ids | `=` assigns instead of comparing | Changed to `!==` |
+| 7 | cheapNames returned undefined | forEach() returns undefined, not a new array | Changed to `.map()` |
+| 8 | withMarks changed the original record too | `const copy = record` copies the reference, not the object | Used spread: `{ ...record, obtained: marks }` |
